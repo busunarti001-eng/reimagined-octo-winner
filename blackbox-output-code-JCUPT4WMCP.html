@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giveaway Knalpot @jozygarage</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .form-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .form-container:hover {
+            transform: translateY(-5px);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%);
+            padding: 30px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 L0,100 Z" fill="rgba(255,255,255,0.1)"/><path d="M0,0 C50,50 50,50 100,0 L100,100 L0,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+            opacity: 0.3;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+        
+        .form-content {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+        .form-group:nth-child(3) { animation-delay: 0.3s; }
+        .form-group:nth-child(4) { animation-delay: 0.4s; }
+        .form-group:nth-child(5) { animation-delay: 0.5s; }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2d3748;
+            font-size: 14px;
+        }
+        
+        .input-hint {
+            font-size: 12px;
+            color: #718096;
+            margin-top: 4px;
+            font-style: italic;
+        }
+        
+        textarea, input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: #f7fafc;
+        }
+        
+        textarea:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: #e53e3e;
+            box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.1);
+            background: white;
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f7fafc;
+        }
+        
+        .radio-option:hover {
+            border-color: #e53e3e;
+            background-color: #fed7d7;
+            transform: translateY(-2px);
+        }
+        
+        .radio-option input {
+            margin-right: 12px;
+        }
+        
+        .radio-option span {
+            font-weight: 500;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(229, 62, 62, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .thank-you {
+            text-align: center;
+            padding: 40px 30px;
+            display: none;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .thank-you h2 {
+            color: #38a169;
+            font-size: 26px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .thank-you p {
+            color: #4a5568;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+        
+        .logo {
+            margin-top: 25px;
+            font-weight: bold;
+            color: #e53e3e;
+            font-size: 18px;
+            font-style: italic;
+        }
+        
+        .success-icon {
+            font-size: 60px;
+            color: #38a169;
+            margin-bottom: 20px;
+            display: block;
+            animation: bounce 1s ease;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-20px);
+            }
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .social-links {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #e53e3e;
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(229, 62, 62, 0.3);
+        }
+        
+        @media (max-width: 640px) {
+            .form-container {
+                margin: 10px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .form-content {
+                padding: 20px;
+            }
+            
+            .thank-you {
+                padding: 30px 20px;
+            }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="header">
+            <div class="header-content">
+                <h1>Giveaway Knalpot @jozygarage</h1>
+                <p>Silahkan isi pertanyaan dibawah ini</p>
+            </div>
+        </div>
+        
+        <div class="form-content" id="formContent">
+            <form id="giveawayForm">
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap:</label>
+                    <input type="text" id="nama" name="nama" required placeholder="Masukkan nama lengkap Anda">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="text" id="email" name="email" required placeholder="Masukkan alamat email Anda">
+                    <div class="input-hint">(untuk meng konfirmasi pemenang)</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="whatsapp">Nomor WhatsApp:</label>
+                    <input type="text" id="whatsapp" name="whatsapp" required placeholder="Masukkan nomor WhatsApp Anda">
+                    <div class="input-hint">(untuk dihubungi jika menang)</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="alasan">Alasan ikut giveaway:</label>
+                    <textarea id="alasan" name="alasan" required placeholder="Ceritakan mengapa Anda ingin mengikuti giveaway ini dan mengapa Anda layak menjadi pemenang..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Pilih antara 3 Knalpot:</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="knalpot" value="Kolong" required>
+                            <span>Kolong</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="knalpot" value="Ori">
+                            <span>Ori</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="knalpot" value="Boban">
+                            <span>Boban</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn pulse">
+                    <i class="fas fa-paper-plane mr-2"></i> Kirim Jawaban
+                </button>
+            </form>
+        </div>
+        
+        <div class="thank-you" id="thankYou">
+            <i class="fas fa-check-circle success-icon"></i>
+            <h2>🎉 Terima Kasih!</h2>
+            <p>Terimakasih telah berpartisipasi dalam giveaway, tunggu hasil pemenang di hari Sabtu 6 September 2025.</p>
+            <p>Sekian dan Terimakasih</p>
+            <div class="logo">Jozy_Garage</div>
+            
+            <div class="social-links">
+                <a href="#" class="social-link" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="social-link" title="YouTube">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="#" class="social-link" title="WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('giveawayForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validasi sederhana
+            const nama = document.getElementById('nama').value;
+            const email = document.getElementById('email').value;
+            const whatsapp = document.getElementById('whatsapp').value;
+            const alasan = document.getElementById('alasan').value;
+            const knalpot = document.querySelector('input[name="knalpot"]:checked');
+            
+            if (!nama || !email || !whatsapp || !alasan || !knalpot) {
+                alert('Harap lengkapi semua data yang diperlukan!');
+                return;
+            }
+            
+            // Validasi format email sederhana
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Format email tidak valid!');
+                return;
+            }
+            
+            // Validasi nomor WhatsApp (minimal 10 digit)
+            if (whatsapp.replace(/[^0-9]/g, '').length < 10) {
+                alert('Nomor WhatsApp harus minimal 10 digit!');
+                return;
+            }
+            
+            // Simpan data ke localStorage
+            const formData = {
+                nama: nama,
+                email: email,
+                whatsapp: whatsapp,
+                alasan: alasan,
+                knalpot: knalpot.value,
+                timestamp: new Date().toISOString()
+            };
+            
+            localStorage.setItem('giveawaySubmission', JSON.stringify(formData));
+            
+            // Tampilkan pesan terima kasih
+            document.getElementById('formContent').style.display = 'none';
+            document.getElementById('thankYou').style.display = 'block';
+            
+            // Scroll ke bagian thank you
+            document.getElementById('thankYou').scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+        
+        // Validasi nomor WhatsApp (hanya angka dan +)
+        document.getElementById('whatsapp').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9+]/g, '');
+        });
+        
+        // Focus ke input pertama pada halaman load
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('nama').focus();
+        });
+    </script>
+</body>
+</html>
